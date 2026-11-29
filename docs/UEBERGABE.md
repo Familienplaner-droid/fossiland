@@ -181,3 +181,7 @@ Kari, Jano und Finn. Ihre Berichte vom 14. bis 16.11. sind ausgewertet und die g
 - Wunsch nach Testerfeedback: Regeln wie Version 1.0.87. `probesMax()=1+min(5,probeLv)` pro Grabung (`D.probes`, gespeichert als `pr` in der Grabung), Video +1 einmal pro Grabung (`D.adProbe`), Ausbau 5 Stufen zu `180·1.8^lv`.
 - `prMigrate()` (S.prV=3): Stufen über 5 werden auf 5 gesetzt und die Münzen erstattet, alte Felder (S.pr, prT, prDay, prAd, prBuy) gelöscht, Hinweis „Sonden wie früher“ für Spieler, die eine der Zwischenversionen hatten. Grabungen ohne gespeicherte Sonden starten mit vollem Vorrat.
 - Werbeanreiz für Vielspieler kommt jetzt über Sammeltruhe (2 pro Tag) und Meisterwerkzeuge.
+
+## Seltene Funde: 4 pro Zeitalter, Sammelbild (29.11.2026)
+- 12 neue Funde für Kambrium–Karbon und Neogen (r_wiwaxia, r_cruziana, r_grapto, r_starfish, r_scorpion, r_brachio, r_goniatite, r_horncoral, r_roach, r_mazon, r_salamander, r_leaf), Texte rn_/rf_ in 4 Sprachen. `RARES` wird nach Zeitalter sortiert.
+- Alle 48 Fundbilder liegen in `src/assets/r_sheet.webp` (8 Spalten à 256 px, Lage in `RPOS`). Beim Start schneidet `rSheet()` sie aus und legt data-URLs in `window.EMB`, sodass `aurl("r_x.webp")` weiter funktioniert; `loadImg`/`hallImg` warten darauf. Einzelbilder liegen in `tools/rare_src/`; neue Funde dort ablegen (256×256) und `python3 tools/rare_sheet.py` ausführen, die RPOS-Zeile in game.html ersetzen.
