@@ -171,3 +171,8 @@ Kari, Jano und Finn. Ihre Berichte vom 14. bis 16.11. sind ausgewertet und die g
 - Meisterwerkzeuge (`S.tt`, erst ab Profi-Hacke 5): Pinsel und Hacke je Bronze/Silber/Gold. Kosten `TT_PARTS=[3,6,10]` Teile + `TT_H=[2,4,8]` Stunden Eintritt (`max(100,rate())`). Pinsel: Doppelstrich `TT_BR` 15/30/50 %; Hacke: Risse `TT_CR` 7/4/2 %, Gratis-Schläge +`TT_FR` 6/12/20 %. Werkzeugknöpfe bekommen Farbfilter `tt1–3` und einen Stern.
 - Bilder: alle 20 Exponate + Truhe zu/offen (`chest`, `chesto`) liegen in `xd_sheet.webp`. Neu bauen: Einzelbilder freistellen mit `tools/xd/cut.py` nach /tmp/xd/<id>.png, dann `tools/xd/build.py` (Sammelbild + Größen/Anker) und `tools/xd/inject.py` (schreibt XDPOS/XDMETA/XDSHEET und Bildfaktoren in game.html; Handkorrekturen in OV). Terrarium: Schachbrett im Glas wurde zu halbtransparentem Glas umgerechnet.
 - Achtung APK: scripts/build-web.mjs setzt global `img{max-width:100%}`. Bilder mit fester Pixelbreite (z. B. Zoom-Ansicht `.zoomv img`) brauchen `max-width:none`, sonst werden sie in der App gestaucht. In Playwright-Tests diese Regel mit einspielen.
+
+## Sonden laden nach (29.11.2026, ersetzt „Sonden pro Tag“)
+- Nach Rückmeldung (zu viel Werbezwang): `prTick()` lädt 1 Sonde alle `PR_MS`=30 Min. nach bis zum Speicher `prCapAt(lv)=5+round(lv*5/3)` → 5…20 (Ausbaustufen 0–9, Kosten unverändert `PROBE_COST`).
+- Video +3 (`PR_GIVE`, max. 10 am Tag), Münzen +3 zum festen Preis `max(100, rate())` = 1 Std. Eintritt (kein Verdoppeln mehr). Extras dürfen über den Speicher gehen.
+- Umstellung über `S.prV=2`: Vorrat wird einmal auf den Speicher aufgefüllt, Hinweis `prNewsShow()` erscheint erneut. Leerer Knopf zeigt „neue in X Min.“ (`prNext()`); der Sekundentakt zeichnet das Grabungsfeld neu, wenn eine Sonde dazukommt.
