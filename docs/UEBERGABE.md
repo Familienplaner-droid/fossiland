@@ -176,3 +176,8 @@ Kari, Jano und Finn. Ihre Berichte vom 14. bis 16.11. sind ausgewertet und die g
 - Nach Rückmeldung (zu viel Werbezwang): `prTick()` lädt 1 Sonde alle `PR_MS`=30 Min. nach bis zum Speicher `prCapAt(lv)=5+round(lv*5/3)` → 5…20 (Ausbaustufen 0–9, Kosten unverändert `PROBE_COST`).
 - Video +3 (`PR_GIVE`, max. 10 am Tag), Münzen +3 zum festen Preis `max(100, rate())` = 1 Std. Eintritt (kein Verdoppeln mehr). Extras dürfen über den Speicher gehen.
 - Umstellung über `S.prV=2`: Vorrat wird einmal auf den Speicher aufgefüllt, Hinweis `prNewsShow()` erscheint erneut. Leerer Knopf zeigt „neue in X Min.“ (`prNext()`); der Sekundentakt zeichnet das Grabungsfeld neu, wenn eine Sonde dazukommt.
+
+## Sonden zurück pro Grabung (29.11.2026, ersetzt beide vorigen Sonden-Abschnitte)
+- Wunsch nach Testerfeedback: Regeln wie Version 1.0.87. `probesMax()=1+min(5,probeLv)` pro Grabung (`D.probes`, gespeichert als `pr` in der Grabung), Video +1 einmal pro Grabung (`D.adProbe`), Ausbau 5 Stufen zu `180·1.8^lv`.
+- `prMigrate()` (S.prV=3): Stufen über 5 werden auf 5 gesetzt und die Münzen erstattet, alte Felder (S.pr, prT, prDay, prAd, prBuy) gelöscht, Hinweis „Sonden wie früher“ für Spieler, die eine der Zwischenversionen hatten. Grabungen ohne gespeicherte Sonden starten mit vollem Vorrat.
+- Werbeanreiz für Vielspieler kommt jetzt über Sammeltruhe (2 pro Tag) und Meisterwerkzeuge.
