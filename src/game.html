@@ -1293,7 +1293,7 @@ const pit=$("pit"),pctx=pit.getContext("2d");
 /* ---------- Fundstellen, Tickets, Reisen ---------- */
 const site=()=>SITES[S.site]||SITES[0];
 const siteName=i=>t("sn_"+SITES[i].id),siteCountry=i=>t("ct_"+SITES[i].c);
-const siteSpecies=i=>SITES[i].sp.map(id=>CREATURES.find(c=>c.id===id)).filter(Boolean);
+const siteSpecies=i=>(SITES[i]||site()).sp.map(id=>CREATURES.find(c=>c.id===id)).filter(Boolean);
 const siteOpen=i=>unlocked(SITES[i].e);
 const siteCovered=i=>siteSpecies(i).every(c=>covered(c));
 const siteFull=i=>siteSpecies(i).every(c=>isFull(c));
@@ -2698,7 +2698,7 @@ document.addEventListener("click",e=>{
   else if(b.id==="chBtn"||b.id==="ttChest")showChest();
   else if(b.dataset.up){const k=b.dataset.up,c=costs[k]();if(c&&S.coins>=c){S.coins-=c;SS().spent+=c;tickStamina(Date.now());S[k+"Lv"]=(S[k+"Lv"]||0)+1;statEv(({energy:"Feldflasche",regen:"Feldküche",bench:"Werkbank",prec:"Profi-Hacke",probe:"Bodensonde",camp:"Expeditionslager"}[k]||k)+" Stufe "+S[k+"Lv"]+" gekauft ("+c+" Münzen)");tickLab(Date.now());save();SFX.coin();renderShop();toast(t("upgraded"))}}
   else if(b.id==="reset"){const ov=overlay(`<h2>${t("resetQ")}</h2><p class="sub">${t("resetSub")}</p><div class="row"><button class="btn" id="rno">${t("keep")}</button><button class="btn primary" id="ryes">${t("del")}</button></div>`);
-    ov.addEventListener("click",ev=>{const x=ev.target.closest("button");if(!x)return;ev.stopPropagation();ov.remove();if(x.id==="ryes"){{const lg=S.lang;S=blank();S.lang=lg}S.st=energyMax();S.stT=Date.now();S.fullDay=today();offline=0;D=null;save();renderMute();show("dig");toast(t("newGame"))}})}
+    ov.addEventListener("click",ev=>{const x=ev.target.closest("button");if(!x)return;ev.stopPropagation();ov.remove();if(x.id==="ryes"){{const lg=S.lang;S=blank();S.lang=lg}S.st=energyMax();S.stT=Date.now();S.fullDay=today();offline=0;D=null;initSites();save();renderMute();show("dig");toast(t("newGame"))}})}
   renderTop();
 });
 
