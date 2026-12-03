@@ -106,7 +106,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .tool.tt2 .ti{filter:grayscale(1) brightness(1.3) contrast(1.1) drop-shadow(0 3px 2px rgba(0,0,0,.35))}
 .tool.tt3 .ti{filter:sepia(1) saturate(3.2) brightness(1.15) drop-shadow(0 0 5px rgba(255,200,60,.7))}
 .tool .tst,.up .tst{position:absolute;left:6px;top:6px;width:16px;height:16px}
-.chbtn.full{animation:chPulse 1.2s ease-in-out infinite}
+.chbtn.full{animation:chPulse 1.2s ease-in-out infinite}.chbtn.hl{box-shadow:0 0 0 3px #ffd34d,0 0 14px 4px rgba(255,211,77,.8);border-radius:50%}
 @keyframes chPulse{50%{transform:scale(1.15) rotate(-6deg)}}
 .chbtn svg{width:26px;height:26px}.chbtn .xdt{width:30px;height:30px;align-items:center}.chov .xdt.big{width:150px;height:120px;align-items:center}
 .chov .chimg{width:150px;height:120px;margin:0 auto;display:grid;place-items:center}
@@ -1039,7 +1039,8 @@ const chNextX=()=>chS().n%2===0&&chS().got.length<XD.length;
 const CHEST_OPEN='<svg viewBox="0 0 48 48"><rect x="6" y="22" width="36" height="20" rx="4" fill="#8a5530"/><path d="M8 22 12 6h24l4 16z" fill="#a8693c"/><path d="M12 9h24" stroke="#c9a25a" stroke-width="3"/><ellipse cx="24" cy="23" rx="15" ry="4" fill="#ffd27a"/><circle cx="17" cy="21" r="3" fill="#ffe9a8"/><circle cx="29" cy="20" r="2.5" fill="#ffe9a8"/><rect x="6" y="24" width="36" height="5" fill="#c9a25a"/><path d="M10 42V26M38 42V26" stroke="#5e3a1e" stroke-width="2"/></svg>';
 function chKey(){const c=chS();if(c.k>=CH_KEYS*CH_DAY){return}c.k++;renderChest();const msg=chCan()?t("chReady"):c.k>CH_KEYS?t("chBank",{n:c.k-CH_KEYS}):t("chKeyT",{a:c.k,b:CH_KEYS});setTimeout(()=>{if(!document.querySelector(".chov"))toast(msg)},1300)}
 function renderChest(){const b=$("chBtn");if(!b)return;b.hidden=!(S.tutDone||S.digs>2);const c=chS(),full=c.k>=CH_KEYS,can=chCan();b.classList.toggle("full",can);b.setAttribute("aria-label",t("chT"));
-  b.innerHTML=(XDPOS.chest?xdPic("chest"):CHEST_SVG)+`<span class="nb">${can?"!":Math.min(c.k,CH_KEYS)+"/"+CH_KEYS}</span>`}
+  b.innerHTML=(XDPOS.chest?xdPic("chest"):CHEST_SVG)+`<span class="nb">${can?"!":Math.min(c.k,CH_KEYS)+"/"+CH_KEYS}</span>`;
+  if(can&&!b.hidden&&S.chHint!==today()){S.chHint=today();if(S.tips)delete S.tips.chest;setTimeout(()=>{gTip("chest","point");b.classList.add("hl");setTimeout(()=>b.classList.remove("hl"),12000)},1500)}}   // einmal am Tag: Gerda zeigt auf die volle Truhe
 function showChest(){stat("chestView");const c=chS(),full=c.k>=CH_KEYS,can=chCan(),nx=chNextX();
   const ov=overlay(`<div class="chov"><div class="chimg">${XDPOS.chest?xdPic("chest","big"):CHEST_SVG}</div><h2>${t("chT")}</h2><p class="sub">${t("chD",{n:CH_KEYS})} ${t("chDayD",{n:CH_DAY})}</p>
     <div class="bar"><i style="width:${Math.min(100,c.k/CH_KEYS*100)}%"></i><span>${t("chKeys",{a:Math.min(c.k,CH_KEYS),b:CH_KEYS})}${c.k>CH_KEYS?" · +"+(c.k-CH_KEYS):""}</span></div>
@@ -1076,6 +1077,7 @@ for(const [l,o] of Object.entries({de:{probeAd:"+1 Sonde",upProbeD:"Sonden pro G
   en:{probeAd:"+1 probe",upProbeD:"Probes per dig {a} → {b}",prNewsT:"Probes as before",prNews:"The ground probe recharges with every new dig again. A video gives one extra probe once per dig."},
   fr:{probeAd:"+1 sonde",upProbeD:"Sondes par fouille {a} → {b}",prNewsT:"Les sondes comme avant",prNews:"La sonde se recharge de nouveau à chaque fouille. Une vidéo donne une sonde de plus, une fois par fouille."},
   es:{probeAd:"+1 sonda",upProbeD:"Sondas por excavación {a} → {b}",prNewsT:"Sondas como antes",prNews:"La sonda vuelve a recargarse en cada excavación. Un vídeo da una sonda extra una vez por excavación."}}))Object.assign(TX[l],o);
+for(const [l,o] of Object.entries({"de": {"tip_chest": "Deine Sammeltruhe ist bereit! Tipp oben auf die Truhe und hol dir Werkzeugteile und vielleicht ein neues Exponat."}, "en": {"tip_chest": "Your collection chest is ready! Tap the chest at the top to get tool parts and maybe a new exhibit."}, "fr": {"tip_chest": "Ton coffre de collection est prêt ! Touche le coffre en haut pour obtenir des pièces d'outil et peut-être une nouvelle pièce d'exposition."}, "es": {"tip_chest": "¡Tu cofre de colección está listo! Toca el cofre de arriba para conseguir piezas de herramienta y quizá una pieza nueva."}}))Object.assign(TX[l],o);
 function prNewsShow(){if(!S.prNews)return;S.prNews=0;save();const ov=overlay(`<img class="guide-top" src="${aurl(gpose("point"))}" alt=""><h2>${t("prNewsT")}</h2><p class="sub">${t("prNews")}</p><button class="btn primary" id="prnOk">${t("tutNext")}</button>`);ov.addEventListener("click",e=>{if(e.target.closest("button")){SFX.click();ov.remove()}})}
 
 function spOffer(k){const ads=adsLeft(),pr=spPrice(k);
@@ -2555,7 +2557,7 @@ function reportText(){
 // Kompakte Zahlen für die Auswertungsseite, als eine Zeile Base64
 function reportData(){const x=SS(),c=x.c;   // Reisen: c.flights, c.tixAd, c.tixBuy
   const d={v:1,id:x.id,name:x.name||"",lang:LANG,app:ADM?1:0,start:x.start,at:Date.now(),
-    days:Object.fromEntries(Object.entries(x.days).map(([k,v])=>[k,[v.s||0,v.sec||0,v.a||0]])),
+    days:Object.fromEntries(Object.entries(x.days).map(([k,v])=>[k.replace(/-(\d)(?=-|$)/g,"-0$1"),[v.s||0,v.sec||0,v.a||0]])),   // Datum mit führenden Nullen (sortierbar)
     ads:c.ads||0,adCancel:c.adCancel||0,adFail:c.adFail||0,adErr:(x.adErr||[]).slice(-5),jsErr:(x.jsErr||[]).slice(-5),adKinds:Object.fromEntries(Object.keys(c).filter(k=>k.startsWith("ad:")).map(k=>[k.slice(3),c[k]])),
     flights:c.flights||0,sites:Object.keys(S.visited||{}).length,done:completed(),eras:ERAS.filter((e,i)=>unlocked(i)).length,digs:c.digsStarted||0,bones:c.bones||0,streak:x.maxStreak||0,tut:x.tut||""};
   return btoa(unescape(encodeURIComponent(JSON.stringify(d))))}
