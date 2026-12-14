@@ -195,3 +195,7 @@ Kari, Jano und Finn. Ihre Berichte vom 14. bis 16.11. sind ausgewertet und die g
 - `wkEnsure()` erzeugt montags (Wochen-ID `weekId()`) 3 Wünsche, Zufall aus der Wochen-ID: Skelett vervollständigen (eines der 4 am weitesten fortgeschrittenen unfertigen aus offenen Zeitaltern, sonst 30 Knochen), 12 Knochen aus einem Zeitalter, 3 Grabungen ganz freilegen. Zählung über `dqAdd` → `wkAdd`.
 - Je Wunsch 2 Std. Eintritt + 1 Ticket; alle drei: Ausstellungspreis 5 Std. Eintritt + 2 Truhenschlüssel, per Video verdoppelbar; `S.wkWins` zählt gewonnene Ausstellungen. Karte oben im Museum (`wkCard`), „!“ am Museum-Reiter (`musBadge`) wenn etwas abholbar ist.
 - Textschlüssel beginnen mit `xw…` (das Präfix `wk…` gehört dem Wiki!).
+
+## Besondere Grabungen & Fund des Tages (14.12.2026)
+- `newDig`: etwa jede 6. Grabung (ab 6 begonnenen) bekommt `D.mod` aus `DMODS`: gold (Schätze ×3 Münzen), soft (+1 Schaden je Schlag), rich (seltene Funde ×3), lucky (keine Risse). Wird mit der Grabung gespeichert (`mod`). Anzeige oben rechts in der Landschaft (`#digmod`) und Toast beim Start.
+- `rFeat()`: täglicher „Fund des Tages“ (fehlender seltener Fund aus offenem Zeitalter, Zufall aus dem Datum). Im passenden Zeitalter Fundchance ×2 und 70 % Vorrang bei der Auswahl. Erster Fund am Tag (`featCheck`): +1 Ticket + 2 Std. Eintritt. Anzeige unten rechts in der Landschaft (`#feat`), verschwindet nach dem Fund.
