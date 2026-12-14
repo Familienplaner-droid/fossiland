@@ -190,3 +190,8 @@ Kari, Jano und Finn. Ihre Berichte vom 14. bis 16.11. sind ausgewertet und die g
 ## Tagesgeschenk (14.12.2026)
 - `giftTick()` im Sekundentakt: einmal am Tag (`S.giftDay`), sobald kein Fenster/Titel/Hinweis offen ist, öffnet `showGift()`. 7-Tage-Kreis `GIFTS` über `S.giftN` (verpasste Tage setzen nicht zurück): 1 Std. Eintritt, +20 Ausdauer, 1 Ticket, 2 Std. Eintritt, Radar, 1 Truhenschlüssel, 2 Tickets + Presslufthammer.
 - „Verdoppeln“ per Video verdoppelt alles (zählt als Video auch als Truhenschlüssel). Im Querformat (Höhe ≤ 520 px) liegen die 7 Tage in einer Reihe.
+
+## Ausstellung der Woche (14.12.2026)
+- `wkEnsure()` erzeugt montags (Wochen-ID `weekId()`) 3 Wünsche, Zufall aus der Wochen-ID: Skelett vervollständigen (eines der 4 am weitesten fortgeschrittenen unfertigen aus offenen Zeitaltern, sonst 30 Knochen), 12 Knochen aus einem Zeitalter, 3 Grabungen ganz freilegen. Zählung über `dqAdd` → `wkAdd`.
+- Je Wunsch 2 Std. Eintritt + 1 Ticket; alle drei: Ausstellungspreis 5 Std. Eintritt + 2 Truhenschlüssel, per Video verdoppelbar; `S.wkWins` zählt gewonnene Ausstellungen. Karte oben im Museum (`wkCard`), „!“ am Museum-Reiter (`musBadge`) wenn etwas abholbar ist.
+- Textschlüssel beginnen mit `xw…` (das Präfix `wk…` gehört dem Wiki!).

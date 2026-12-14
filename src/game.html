@@ -124,6 +124,10 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .gft small{font-size:10.5px;opacity:.75}.gft.done{opacity:.45}.gft.now{outline:3px solid var(--amber);background:var(--amber-soft,rgba(255,200,80,.25))}
 .gft:last-child{grid-column:span 2}@media (max-height:520px){.gfov .guide-top{display:none}.gfov .sub{margin:2px 0}.gfov .gfrow{grid-template-columns:repeat(7,1fr);margin:6px 0}.gfov .gft:last-child{grid-column:auto}.gfov .gft{min-height:54px}}
 .gfi{display:inline-flex;align-items:center;gap:3px}.gfi svg,.gfi img,.gfi .ti{width:22px!important;height:22px!important;margin:0!important;flex:none}.gft{min-width:0;overflow:hidden}
+.wkcard{background:var(--panel,rgba(0,0,0,.15));border-radius:16px;padding:10px 12px;margin:10px 0}
+.wkrow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid rgba(255,255,255,.08)}
+.wkrow b{font-size:14px}.wkrow .bar{margin-top:4px}.wkrow .btn{padding:6px 10px;font-size:13px;line-height:1.15}.wkrow .btn small{font-size:11px;display:inline-flex;align-items:center;gap:3px}
+.wkok{font-weight:800;color:var(--good,#7bd88f);font-size:13px}.wkbtns{display:flex;gap:6px}
 .tool .badge{position:absolute;top:-6px;right:-4px;background:var(--tape);color:var(--tape-ink);font-family:var(--f-display);font-size:13px;min-width:24px;height:24px;border-radius:12px;display:grid;place-items:center;padding:0 6px;box-shadow:0 2px 0 var(--tape-dk)}
 .tool.ad-t{background:var(--amber);color:#3d2200;box-shadow:0 5px 0 var(--amber-dk)}
 .tool.ad-t small{color:#6b4300}
@@ -481,7 +485,7 @@ nav .in{max-width:760px}
 </div>
 <nav><div class="in" role="tablist">
   <button role="tab" id="t-dig" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6M17 7l-9.5 9.5"/><path d="M7.5 16.5 4 20l-.5-3.5L7 13z" fill="currentColor"/><path d="M13 3c3 0 8 5 8 8"/></svg><span data-t="navDig">Grabung</span></button>
-  <button role="tab" id="t-mus" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9 12 4l9 5H3zM5 9v8M9.7 9v8M14.3 9v8M19 9v8M3 20h18"/></svg><span data-t="navMus">Museum</span></button>
+  <button role="tab" id="t-mus" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9 12 4l9 5H3zM5 9v8M9.7 9v8M14.3 9v8M19 9v8M3 20h18"/></svg><span class="nb" id="musBadge" hidden>!</span><span data-t="navMus">Museum</span></button>
   <button role="tab" id="t-lab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L5 18a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 14h9"/></svg><span data-t="navLab">Labor</span><span class="nb" id="labBadge" hidden></span></button>
   <button role="tab" id="t-shop" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5a4 4 0 0 0 4.9 5.2L11 19a2.1 2.1 0 0 1-3-3l8.3-8.4a4 4 0 0 0-1.8-2.1z"/></svg><span data-t="navShop">Werkstatt</span><span class="nb" id="shopBadge" hidden></span></button>
 </div></nav>
@@ -1105,6 +1109,39 @@ function showGift(){S.giftDay=today();save();stat("giftView");const n=(S.giftN||
   ov.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;e.stopPropagation();SFX.click();
     if(b.id==="gfTake"){ov.remove();give(1)}
     if(b.id==="gfDbl"){ov.remove();showRewardedAd(t("gfT"),()=>give(2))}})}
+for(const [l,o] of Object.entries({"de": {"xwT": "Ausstellung der Woche", "xwSub": "Das Museum wünscht sich diese Woche besondere Stücke. Noch {d} Tage.", "xwSub1": "Das Museum wünscht sich diese Woche besondere Stücke. Letzter Tag!", "xwSkel": "Vervollständige das Skelett: {x}", "xwEra": "Finde {n} Knochen aus dem Zeitalter {e}", "xwDigs": "Lege {n} Grabungen ganz frei", "xwBones": "Finde {n} Knochen", "xwClaim": "Abholen", "xwDone": "Erledigt", "xwBonus": "Ausstellungspreis für alle drei", "xwBonusGo": "Preis abholen", "xwWins": "Gewonnene Ausstellungen: {n}", "xwGot": "Belohnung abgeholt!", "xwPrize": "Ausstellungspreis gewonnen!"}, "en": {"xwT": "Exhibition of the week", "xwSub": "This week the museum would love some special pieces. {d} days left.", "xwSub1": "This week the museum would love some special pieces. Last day!", "xwSkel": "Complete the skeleton: {x}", "xwEra": "Find {n} bones from the {e}", "xwDigs": "Clear {n} digs completely", "xwBones": "Find {n} bones", "xwClaim": "Collect", "xwDone": "Done", "xwBonus": "Exhibition prize for all three", "xwBonusGo": "Collect prize", "xwWins": "Exhibitions won: {n}", "xwGot": "Reward collected!", "xwPrize": "Exhibition prize won!"}, "fr": {"xwT": "Exposition de la semaine", "xwSub": "Cette semaine, le musée aimerait des pièces spéciales. Encore {d} jours.", "xwSub1": "Cette semaine, le musée aimerait des pièces spéciales. Dernier jour !", "xwSkel": "Complète le squelette : {x}", "xwEra": "Trouve {n} os de l'époque {e}", "xwDigs": "Dégage entièrement {n} fouilles", "xwBones": "Trouve {n} os", "xwClaim": "Récupérer", "xwDone": "Fait", "xwBonus": "Prix de l'exposition pour les trois", "xwBonusGo": "Récupérer le prix", "xwWins": "Expositions gagnées : {n}", "xwGot": "Récompense récupérée !", "xwPrize": "Prix de l'exposition gagné !"}, "es": {"xwT": "Exposición de la semana", "xwSub": "Esta semana el museo quiere piezas especiales. Quedan {d} días.", "xwSub1": "Esta semana el museo quiere piezas especiales. ¡Último día!", "xwSkel": "Completa el esqueleto: {x}", "xwEra": "Encuentra {n} huesos de la época {e}", "xwDigs": "Despeja {n} excavaciones por completo", "xwBones": "Encuentra {n} huesos", "xwClaim": "Recoger", "xwDone": "Hecho", "xwBonus": "Premio de la exposición por las tres", "xwBonusGo": "Recoger premio", "xwWins": "Exposiciones ganadas: {n}", "xwGot": "¡Recompensa recogida!", "xwPrize": "¡Premio de la exposición ganado!"}}))Object.assign(TX[l],o);
+/* ================= Ausstellung der Woche =================
+   Jede Woche (ab Montag) 3 Wünsche des Museums: ein bestimmtes Skelett vervollständigen, N Knochen in einem Zeitalter finden, N Grabungen ganz freilegen.
+   Je Wunsch: 2 Std. Eintritt + 1 Ticket. Alle drei: Ausstellungspreis (5 Std. Eintritt + 2 Truhenschlüssel), per Video verdoppelbar. */
+const weekId=()=>{const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
+const wkDaysLeft=()=>7-(new Date().getDay()+6)%7;
+function wkEnsure(){const id=weekId();if(S.wk&&S.wk.id===id)return S.wk;
+  const r=mulberry([...id].reduce((a,ch)=>a*31+ch.charCodeAt(0)|0,7)),open=ERAS.map((e,i)=>i).filter(i=>unlocked(i));
+  const todo=CREATURES.filter(c=>open.includes(c.e)&&!isFull(c)).sort((a,b)=>Object.keys(mus(b.id)).length-Object.keys(mus(a.id)).length);
+  const tasks=[];
+  if(todo.length){const c=todo[Math.floor(r()*Math.min(4,todo.length))];tasks.push({k:"skel",cid:c.id,n:PARTS.length,p:0})}else tasks.push({k:"bones",n:30,p:0});
+  const eo=open.filter(i=>CREATURES.some(c=>c.e===i&&!isFull(c)));const e=(eo.length?eo:open)[Math.floor(r()*(eo.length||open.length))]??0;
+  tasks.push({k:"era",e,n:12,p:0});tasks.push({k:"digs",n:3,p:0});
+  S.wk={id,tasks,bonus:0};save();return S.wk}
+function wkProg(m){if(m.k==="skel"){const c=CREATURES.find(x=>x.id===m.cid);return c?Object.keys(mus(c.id)).length:m.n}return m.p}
+function wkAdd(k,n){if(!S.tutDone)return;const w=wkEnsure();w.tasks.forEach(m=>{if(m.cl)return;
+  if(m.k==="era"&&k==="bones"&&D&&D.era===m.e)m.p=Math.min(m.n,m.p+n);
+  if(m.k==="bones"&&k==="bones")m.p=Math.min(m.n,m.p+n);
+  if(m.k==="digs"&&k==="digs")m.p=Math.min(m.n,m.p+n)});renderNavBadge()}
+const wkClaimable=()=>{if(!S.tutDone||!S.wk||S.wk.id!==weekId())return false;const w=S.wk;return w.tasks.some(m=>!m.cl&&wkProg(m)>=m.n)||(!w.bonus&&w.tasks.every(m=>m.cl))};
+function wkLabel(m){if(m.k==="skel"){const c=CREATURES.find(x=>x.id===m.cid);return t("xwSkel",{x:c?c.n:"?"})}if(m.k==="era")return t("xwEra",{n:m.n,e:ERAS[m.e].name});if(m.k==="digs")return t("xwDigs",{n:m.n});return t("xwBones",{n:m.n})}
+function wkCard(){if(!S.tutDone)return"";const w=wkEnsure(),d=wkDaysLeft(),coins=Math.round(Math.max(100,rate())*2);
+  const rows=w.tasks.map((m,i)=>{const p=Math.min(m.n,wkProg(m)),ok=p>=m.n;return`<div class="wkrow"><div><b>${wkLabel(m)}</b><div class="bar"><i style="width:${p/m.n*100}%"></i><span>${p} / ${m.n}</span></div></div>
+    ${m.cl?`<span class="wkok">✓ ${t("xwDone")}</span>`:`<button class="btn ${ok?"primary":""}" data-wk="${i}" ${ok?"":"disabled"}>${t("xwClaim")}<br><small><span class="coin sm"></span>${nf(coins)} + 1 <img src="${aurl("ticket.webp")}" alt="" style="width:16px;height:16px;vertical-align:-3px"></small></button>`}</div>`}).join("");
+  const all=w.tasks.every(m=>m.cl);
+  return`<div class="wkcard"><h2 class="sec-h">${t("xwT")}<small>${t("xwWins",{n:S.wkWins||0})}</small></h2><p class="hint">${d>1?t("xwSub",{d}):t("xwSub1")}</p>${rows}
+    <div class="wkrow wkbonus"><div><b>${t("xwBonus")}</b><p class="meta" style="display:flex;align-items:center;gap:4px"><span class="coin sm"></span>${nf(Math.round(Math.max(100,rate())*5))} + 2 ${t("gfKey")}</p></div>
+    ${w.bonus?`<span class="wkok">✓ ${t("xwDone")}</span>`:`<div class="wkbtns"><button class="btn ${all?"primary":""}" data-wkb="1" ${all?"":"disabled"}>${t("xwBonusGo")}</button>${all?`<button class="btn ad" data-wkb="2" ${adsLeft()>0?"":"disabled"}>×2</button>`:""}</div>`}</div></div>`}
+function wkClaim(i){const w=wkEnsure(),m=w.tasks[i];if(!m||m.cl||wkProg(m)<m.n)return;m.cl=1;S.coins+=Math.round(Math.max(100,rate())*2);S.tix=(S.tix||0)+1;
+  statEv("Ausstellung: Wunsch erfüllt ("+m.k+")");stat("wkTask");save();SFX.coin();renderTop();renderMus();toast(t("xwGot"))}
+function wkBonus(mult){const w=wkEnsure();if(w.bonus||!w.tasks.every(m=>m.cl))return;const go=()=>{w.bonus=1;S.wkWins=(S.wkWins||0)+1;S.coins+=Math.round(Math.max(100,rate())*5)*mult;
+  for(let i=0;i<2*mult;i++){const c=chS();if(c.k<CH_KEYS*CH_DAY)c.k++}statEv("Ausstellungspreis gewonnen"+(mult>1?" (verdoppelt)":""));stat("wkWin");save();SFX.complete();renderTop();renderMus();toast(t("xwPrize"))};
+  if(mult>1)showRewardedAd(t("xwT"),go);else go()}
 function prNewsShow(){if(!S.prNews)return;S.prNews=0;save();const ov=overlay(`<img class="guide-top" src="${aurl(gpose("point"))}" alt=""><h2>${t("prNewsT")}</h2><p class="sub">${t("prNews")}</p><button class="btn primary" id="prnOk">${t("tutNext")}</button>`);ov.addEventListener("click",e=>{if(e.target.closest("button")){SFX.click();ov.remove()}})}
 
 function spOffer(k){const ads=adsLeft(),pr=spPrice(k);
@@ -1184,7 +1221,7 @@ function showEmpty(){if(!document.querySelector(".overlay")){stat("empty");S.emp
 function updateHUD(){if(!D)return;const mx=staMax(),now=Date.now();
   $("eBar").style.width=Math.min(100,S.st/mx*100)+"%";
   $("eTxt").textContent=S.st>=mx?`${S.st} / ${mx} · ${t("full")}`:`${S.st} / ${mx} · ${t("plusIn",{t:fmt(nextIn(now))})}`}
-function renderNavBadge(){const b=$("labBadge"),n=S.lab.length;b.hidden=!n;b.textContent=n;
+function renderNavBadge(){{const mb=$("musBadge");if(mb)mb.hidden=!wkClaimable()}const b=$("labBadge"),n=S.lab.length;b.hidden=!n;b.textContent=n;
   const caps={energy:10,regen:5,bench:2,prec:5,probe:5,camp:3},can=Object.keys(caps).filter(k=>S[k+"Lv"]<caps[k]&&costs[k]()&&S.coins>=costs[k]()).length,sb=$("shopBadge");if(sb){sb.hidden=!can;sb.textContent=can}}
 function renderLab(){
   const bp=buyPrice(),now=Date.now(),slots=labSlots(),act=S.lab.filter(x=>x.st!=null).sort((a,b)=>a.st-b.st),wait=S.lab.filter(x=>x.st==null),ads=adsLeft();
@@ -1782,6 +1819,7 @@ function skel(c){
 function renderMus(){
   const total=CREATURES.length,done=completed();
   let h=`<div class="mus"><div class="banner" style="background-image:url(${aurl("hall.webp")})"><h2>${t("navMus")}</h2><button class="btn primary hallbtn" id="openHall">${t("hallOpen")}</button></div><div class="up" style="grid-template-columns:1fr auto"><div><b>${t("collection")}</b><p>${t("collSub",{a:done,b:total,r:rate()})}</p><div class="lv">${ERAS.map((e,i)=>`<i class="${eraDone(i)?"on":""}" style="width:28px" title="${e.name}"></i>`).join("")}</div></div><div class="pill"><span class="coin"></span>${rate()}</div></div>${expoCard()}`;
+  h+=wkCard();
   h+=`<div class="mussearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><input id="musQ" type="search" autocomplete="off" spellcheck="false" placeholder="${t("musSearch")}" aria-label="${t("musSearch")}"><p class="hint" id="musNone" hidden>${t("musNone")}</p></div>`;
   {const got=S.rares||{},n=RARES.filter(r=>got[r[0]]).length;
    h+=`<div class="vitrine" id="vitrine"><h2 class="sec-h">${t("rareH")}<small>${n} / ${RARES.length}</small></h2><p class="hint">${t("rareSub",{a:n,b:RARES.length,r:RARE_RATE})}</p>
@@ -2457,7 +2495,7 @@ const streakNow=()=>{const s=S.streak;return s&&(s.last===today()||s.last===yest
 const streakNext=()=>{const s=S.streak;return s&&s.last===yesterday()?s.n+1:s&&s.last===today()?s.n:1};
 const chestCoins=()=>Math.round(dqBase()*2*(1+.25*(Math.min(streakNext(),7)-1)));
 const mText=m=>t("m_"+m.k,{n:m.n});
-function dqAdd(k,n=1){if(k!=="visits")stat(k,n);const q=dqEnsure();q.list.forEach(m=>{if(m.k!==k||m.p>=m.n)return;m.p=Math.min(m.n,m.p+n);
+function dqAdd(k,n=1){if(k!=="visits")stat(k,n);try{wkAdd(k,n)}catch(e){}const q=dqEnsure();q.list.forEach(m=>{if(m.k!==k||m.p>=m.n)return;m.p=Math.min(m.n,m.p+n);
   if(m.p>=m.n&&!QUIET){toast(t("dqToast",{m:mText(m)}));SFX.coin()}});renderDqBadge()}
 function renderDqBadge(){const q=dqEnsure(),n=q.list.filter(m=>m.p>=m.n&&!m.c).length+(q.list.every(m=>m.c)&&!q.chest?1:0)+(rescuable()?1:0),b=$("dqBadge");if(!b)return;b.hidden=!n;b.textContent=n}
 function msToMidnight(){const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);return m-n}
@@ -2723,6 +2761,8 @@ document.addEventListener("click",e=>{
   else if(b.id==="siteBtn")openMap();
   else if(b.id==="again"){S.digs++;save();newDig()}
   else if(b.id==="quit"){stat("digsQuit");D.over=true;renderDig();showResult()}
+  else if(b.dataset.wk)wkClaim(+b.dataset.wk);
+  else if(b.dataset.wkb)wkBonus(+b.dataset.wkb);
   else if(b.dataset.tt)ttBuy(b.dataset.tt);
   else if(b.id==="chBtn"||b.id==="ttChest")showChest();
   else if(b.dataset.up){const k=b.dataset.up,c=costs[k]();if(c&&S.coins>=c){S.coins-=c;SS().spent+=c;tickStamina(Date.now());S[k+"Lv"]=(S[k+"Lv"]||0)+1;statEv(({energy:"Feldflasche",regen:"Feldküche",bench:"Werkbank",prec:"Profi-Hacke",probe:"Bodensonde",camp:"Expeditionslager"}[k]||k)+" Stufe "+S[k+"Lv"]+" gekauft ("+c+" Münzen)");tickLab(Date.now());save();SFX.coin();renderShop();toast(t("upgraded"))}}
