@@ -119,6 +119,11 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .xdt.ph{display:grid;place-items:center;border-radius:12px;background:rgba(0,0,0,.18);font:400 40px var(--f-display);color:var(--muted)}
 .chov .xdt{width:84px;height:84px}
 .hdep .xdt{width:100px;height:100px}
+.gfrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+.gft{background:var(--edge);border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:700;min-height:62px;justify-content:center}
+.gft small{font-size:10.5px;opacity:.75}.gft.done{opacity:.45}.gft.now{outline:3px solid var(--amber);background:var(--amber-soft,rgba(255,200,80,.25))}
+.gft:last-child{grid-column:span 2}@media (max-height:520px){.gfov .guide-top{display:none}.gfov .sub{margin:2px 0}.gfov .gfrow{grid-template-columns:repeat(7,1fr);margin:6px 0}.gfov .gft:last-child{grid-column:auto}.gfov .gft{min-height:54px}}
+.gfi{display:inline-flex;align-items:center;gap:3px}.gfi svg,.gfi img,.gfi .ti{width:22px!important;height:22px!important;margin:0!important;flex:none}.gft{min-width:0;overflow:hidden}
 .tool .badge{position:absolute;top:-6px;right:-4px;background:var(--tape);color:var(--tape-ink);font-family:var(--f-display);font-size:13px;min-width:24px;height:24px;border-radius:12px;display:grid;place-items:center;padding:0 6px;box-shadow:0 2px 0 var(--tape-dk)}
 .tool.ad-t{background:var(--amber);color:#3d2200;box-shadow:0 5px 0 var(--amber-dk)}
 .tool.ad-t small{color:#6b4300}
@@ -1078,6 +1083,28 @@ for(const [l,o] of Object.entries({de:{probeAd:"+1 Sonde",upProbeD:"Sonden pro G
   fr:{probeAd:"+1 sonde",upProbeD:"Sondes par fouille {a} → {b}",prNewsT:"Les sondes comme avant",prNews:"La sonde se recharge de nouveau à chaque fouille. Une vidéo donne une sonde de plus, une fois par fouille."},
   es:{probeAd:"+1 sonda",upProbeD:"Sondas por excavación {a} → {b}",prNewsT:"Sondas como antes",prNews:"La sonda vuelve a recargarse en cada excavación. Un vídeo da una sonda extra una vez por excavación."}}))Object.assign(TX[l],o);
 for(const [l,o] of Object.entries({"de": {"tip_chest": "Deine Sammeltruhe ist bereit! Tipp oben auf die Truhe und hol dir Werkzeugteile und vielleicht ein neues Exponat."}, "en": {"tip_chest": "Your collection chest is ready! Tap the chest at the top to get tool parts and maybe a new exhibit."}, "fr": {"tip_chest": "Ton coffre de collection est prêt ! Touche le coffre en haut pour obtenir des pièces d'outil et peut-être une nouvelle pièce d'exposition."}, "es": {"tip_chest": "¡Tu cofre de colección está listo! Toca el cofre de arriba para conseguir piezas de herramienta y quizá una pieza nueva."}}))Object.assign(TX[l],o);
+for(const [l,o] of Object.entries({"de": {"gfT": "Tagesgeschenk", "gfSub": "Schön, dass du da bist! Jeden Tag wartet ein neues Geschenk. Nach 7 Tagen beginnt die Woche von vorn.", "gfTake": "Abholen", "gfDouble": "Verdoppeln", "gfDay": "Tag {n}", "gfKey": "Schlüssel", "gfTix": "Ticket", "gfEn": "Ausdauer", "gfGot": "Geschenk abgeholt!"}, "en": {"gfT": "Daily gift", "gfSub": "Great to see you! A new gift is waiting every day. After 7 days the week starts over.", "gfTake": "Collect", "gfDouble": "Double it", "gfDay": "Day {n}", "gfKey": "Key", "gfTix": "Ticket", "gfEn": "Energy", "gfGot": "Gift collected!"}, "fr": {"gfT": "Cadeau du jour", "gfSub": "Ravie de te voir ! Un nouveau cadeau t'attend chaque jour. Après 7 jours, la semaine recommence.", "gfTake": "Récupérer", "gfDouble": "Doubler", "gfDay": "Jour {n}", "gfKey": "Clé", "gfTix": "Billet", "gfEn": "Énergie", "gfGot": "Cadeau récupéré !"}, "es": {"gfT": "Regalo diario", "gfSub": "¡Qué bien verte! Cada día te espera un regalo nuevo. Tras 7 días, la semana vuelve a empezar.", "gfTake": "Recoger", "gfDouble": "Duplicar", "gfDay": "Día {n}", "gfKey": "Llave", "gfTix": "Billete", "gfEn": "Energía", "gfGot": "¡Regalo recogido!"}}))Object.assign(TX[l],o);
+/* ================= Tagesgeschenk =================
+   Einmal am Tag beim Öffnen (wartet, bis kein Fenster offen ist). 7-Tage-Kreis S.giftN, verpasste Tage setzen nichts zurück.
+   Video verdoppelt alles (zählt wie jedes Video auch als Schlüssel für die Sammeltruhe). */
+const KEY_SVG='<svg viewBox="0 0 24 24" width="26" height="26"><circle cx="8" cy="12" r="5" fill="none" stroke="#e0a83a" stroke-width="3"/><path d="M12.5 12H22M18 12v4M21 12v3" stroke="#e0a83a" stroke-width="3" stroke-linecap="round"/></svg>';
+const GIFTS=[{c:1},{en:20},{tix:1},{c:2},{sp:"radar"},{key:1},{tix:2,sp:"jack"}];
+const giftCoins=h=>Math.round(Math.max(100,rate())*h);
+function giftIcons(g,m=1){const r=[];
+  if(g.c)r.push(`<span class="coin sm"></span>${nf(giftCoins(g.c)*m)}`);if(g.en)r.push(`${ICP.canteen}+${g.en*m}`);
+  if(g.tix)r.push(`<img src="${aurl("ticket.webp")}" alt="" style="width:20px;height:20px">${g.tix*m}`);if(g.sp)r.push(`${ICP[g.sp]}${m}`);if(g.key)r.push(`${KEY_SVG}${g.key*m}`);
+  return r.map(x=>`<span class="gfi">${x}</span>`).join("")}
+function giftTick(){if(!S.tutDone||!(S.digs>0)||S.giftDay===today()||document.querySelector(".overlay,.title,.coach,.gtip"))return;showGift()}
+function showGift(){S.giftDay=today();save();stat("giftView");const n=(S.giftN||0)%7,g=GIFTS[n];
+  const tiles=GIFTS.map((x,i)=>`<div class="gft ${i<n?"done":i===n?"now":""}"><small>${t("gfDay",{n:i+1})}</small>${giftIcons(x)}</div>`).join("");
+  const ov=overlay(`<div class="gfov"><img class="guide-top" src="${aurl(gpose("cheer"))}" alt=""><h2>${t("gfT")}</h2><p class="sub">${t("gfSub")}</p><div class="gfrow">${tiles}</div>
+    <div class="row"><button class="btn" id="gfTake">${t("gfTake")}</button><button class="btn ad primary" id="gfDbl" ${adsLeft()>0?"":"disabled"}>${t("gfDouble")}</button></div></div>`);
+  const give=m=>{S.giftN=(S.giftN||0)+1;if(g.c)S.coins+=giftCoins(g.c)*m;if(g.en)S.st+=g.en*m;if(g.tix)S.tix=(S.tix||0)+g.tix*m;if(g.sp)spGive(g.sp,m);
+    if(g.key)for(let i=0;i<g.key*m;i++){const c=chS();if(c.k<CH_KEYS*CH_DAY)c.k++}
+    statEv("Tagesgeschenk Tag "+(n+1)+(m>1?" verdoppelt":""));save();SFX.coin();renderTop();if(view==="dig"&&D)renderDig();toast(t("gfGot"))};
+  ov.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;e.stopPropagation();SFX.click();
+    if(b.id==="gfTake"){ov.remove();give(1)}
+    if(b.id==="gfDbl"){ov.remove();showRewardedAd(t("gfT"),()=>give(2))}})}
 function prNewsShow(){if(!S.prNews)return;S.prNews=0;save();const ov=overlay(`<img class="guide-top" src="${aurl(gpose("point"))}" alt=""><h2>${t("prNewsT")}</h2><p class="sub">${t("prNews")}</p><button class="btn primary" id="prnOk">${t("tutNext")}</button>`);ov.addEventListener("click",e=>{if(e.target.closest("button")){SFX.click();ov.remove()}})}
 
 function spOffer(k){const ads=adsLeft(),pr=spPrice(k);
@@ -2705,7 +2732,7 @@ document.addEventListener("click",e=>{
 });
 
 let lastShop=0;
-setInterval(()=>{S.coins+=rate()/3600*(expoOn()?2:1);tickAll();renderTop();if(view==="shop"&&Date.now()-lastShop>2000){lastShop=Date.now();renderShop()}},1000);
+setInterval(()=>{S.coins+=rate()/3600*(expoOn()?2:1);tickAll();renderTop();giftTick();if(view==="shop"&&Date.now()-lastShop>2000){lastShop=Date.now();renderShop()}},1000);
 setInterval(save,5000);
 try{new ResizeObserver(()=>{sizePit();drawScene()}).observe(pit)}catch(e){addEventListener("resize",()=>{sizePit();drawScene()})}
 if(document.fonts)document.fonts.ready.then(()=>{sizePit();drawScene()});
